@@ -1,0 +1,37 @@
+{
+    "manifest_version": 3,
+    "name": "No Youtube Radio",
+    "description": "Stops youtube from redirecting you to a radio playlist when clicking on music videos",
+    "version": "1.1",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "isthatray@no-more-youtube-radio",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
+    },
+    "icons": {
+        "48": "icons/icon48.png",
+        "96": "icons/icon96.png"
+    },
+    "background": {
+        "scripts": [
+            "scripts/background.js"
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://*.youtube.com/*"],
+            "js": ["scripts/content.js"]        
+        }
+    ],
+    "permissions": [
+        "activeTab",
+        "contextMenus",
+        "clipboardWrite",
+        "menus",
+        "tabs"
+    ],
+    "host_permissions": ["*://*.youtube.com/*"]
+}
